@@ -1,8 +1,9 @@
 # RocketFlag Python SDK
 
-Official Python SDK for [RocketFlag](https://rocketflag.app). Same evaluation API as the [Node](https://github.com/RocketFlag/node-sdk) and [Go](https://github.com/RocketFlag/go-sdk) SDKs: create a client, fetch a flag, branch on `flag.enabled`.
+[![Python CI](https://github.com/RocketFlag/python-sdk/actions/workflows/test.yml/badge.svg)](https://github.com/RocketFlag/python-sdk/actions/workflows/test.yml)
+[![PyPI version](https://img.shields.io/pypi/v/rocketflag.svg)](https://pypi.org/project/rocketflag/)
 
-**Beta:** the evaluation API matches Node and Go, but packaging and docs may still change. Prefer pinning a version in production.
+Official Python SDK for [RocketFlag](https://rocketflag.app). Same evaluation API as the [Node](https://github.com/RocketFlag/node-sdk) and [Go](https://github.com/RocketFlag/go-sdk) SDKs: create a client, fetch a flag, branch on `flag.enabled`.
 
 ## Installation
 
@@ -97,6 +98,26 @@ Without a client default or per-call TTL, every call hits the API. Each distinct
 ```python
 rocketflag = create_client(ttl_seconds=300, max_entries=50_000)
 ```
+
+## Local evaluation (Teams+)
+
+For in-memory evaluation with background `ETag` snapshot polling and automatic hit reporting:
+
+```python
+from rocketflag import LocalConfig, create_client
+
+with create_client(
+    local_eval=LocalConfig(
+        token="rf_...",
+        environment="prod",
+        # report_hits=False,  # aggregated hit reporting is on by default
+    )
+) as rocketflag:
+    rocketflag.wait_ready(timeout=5.0)
+    flag = rocketflag.get_flag("IFldMzqP5jtv9wAL", {"targetingKey": user.id, "plan": "pro"})
+```
+
+For `asyncio` / FastAPI applications, use `await rocketflag.get_flag_async(...)`.
 
 ## Errors
 
