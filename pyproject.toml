@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rocketflag"
-version = "0.2.1"
+version = "1.0.0"
 description = "Python SDK of the RocketFlag Service"
 readme = "README.md"
 license = { text = "MIT" }
@@ -12,7 +12,7 @@ requires-python = ">=3.9"
 authors = [{ name = "RocketFlag Developers" }]
 keywords = ["feature", "flags", "experiments"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
@@ -27,11 +27,12 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://rocketflag.app"
+Documentation = "https://docs.rocketflag.app/dev/python-sdk/"
 Repository = "https://github.com/RocketFlag/python-sdk"
 Issues = "https://github.com/RocketFlag/python-sdk/issues"
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "mypy>=1.10", "build>=1.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
